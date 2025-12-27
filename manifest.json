@@ -1,0 +1,59 @@
+{
+  "name": "BizFlow SA",
+  "short_name": "BizFlow",
+  "description": "Professional Business Management Application by S&T Digital Solutions",
+  "start_url": "index.html",
+  "display": "standalone",
+  "background_color": "#f9fafb",
+  "theme_color": "#4f46e5",
+  "orientation": "portrait-primary",
+  "icons": [
+    {
+      "src": "https://cdn-icons-png.flaticon.com/512/2170/2170153.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "https://cdn-icons-png.flaticon.com/512/2170/2170153.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ],
+  "categories": ["business", "productivity", "utilities"],
+  "shortcuts": [
+    {
+      "name": "Dashboard",
+      "short_name": "Home",
+      "description": "View your business dashboard",
+      "url": "/dashboard.html"
+    },
+    {
+      "name": "New Project",
+      "short_name": "Project",
+      "description": "Create a new project",
+      "url": "/projects.html?new=true"
+    },
+    {
+      "name": "New Task",
+      "short_name": "Task",
+      "description": "Create a new task",
+      "url": "/tasks.html?new=true"
+    }
+  ],
+  "screenshots": [
+    {
+      "src": "https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=800&h=600&fit=crop",
+      "sizes": "800x600",
+      "type": "image/jpeg",
+      "form_factor": "wide"
+    },
+    {
+      "src": "https://images.unsplash.com/photo-1552664730-d307ca884978?w=600&h=1200&fit=crop",
+      "sizes": "600x1200",
+      "type": "image/jpeg",
+      "form_factor": "narrow"
+    }
+  ]
+}

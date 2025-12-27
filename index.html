@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#4f46e5">
+    <title>BizFlow SA | Login</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="manifest" href="manifest.json">
+    <link rel="icon" type="image/x-icon" href="https://cdn-icons-png.flaticon.com/512/2170/2170153.png">
+</head>
+<body>
+    <div class="auth-container">
+        <div class="auth-card">
+            <div class="auth-header">
+                <div class="logo">
+                    <i class="fas fa-chart-network"></i>
+                    <h1>BizFlow SA</h1>
+                </div>
+                <p class="tagline">Streamline Your Business Operations</p>
+                <p class="subtitle">A product of S&T Digital Solutions (PTY) LTD</p>
+            </div>
+            
+            <form id="loginForm" class="auth-form">
+                <div class="form-group">
+                    <label for="email">Email Address</label>
+                    <div class="input-with-icon">
+                        <i class="fas fa-envelope"></i>
+                        <input type="email" id="email" name="email" placeholder="Enter your email" required>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <div class="input-with-icon">
+                        <i class="fas fa-lock"></i>
+                        <input type="password" id="password" name="password" placeholder="Enter your password" required>
+                    </div>
+                </div>
+                
+                <div class="form-options">
+                    <label class="checkbox">
+                        <input type="checkbox" id="rememberMe">
+                        <span>Remember me</span>
+                    </label>
+                    <a href="#" class="forgot-link">Forgot password?</a>
+                </div>
+                
+                <button type="submit" class="btn btn-primary btn-block">
+                    <i class="fas fa-sign-in-alt"></i> Sign In
+                </button>
+                
+                <div class="auth-divider">
+                    <span>OR</span>
+                </div>
+                
+                <a href="signup.html" class="btn btn-secondary btn-block">
+                    <i class="fas fa-user-plus"></i> Create New Account
+                </a>
+            </form>
+            
+            <div class="auth-footer">
+                <p class="error-message" id="errorMessage"></p>
+                <p class="demo-note">For demo: Create an account first</p>
+            </div>
+        </div>
+        
+        <div class="auth-features">
+            <div class="feature">
+                <i class="fas fa-project-diagram"></i>
+                <h3>Project Management</h3>
+                <p>Organize and track all your projects in one place</p>
+            </div>
+            <div class="feature">
+                <i class="fas fa-tasks"></i>
+                <h3>Task Tracking</h3>
+                <p>Assign, monitor, and complete tasks efficiently</p>
+            </div>
+            <div class="feature">
+                <i class="fas fa-chart-pie"></i>
+                <h3>Analytics & Reports</h3>
+                <p>Get insights with detailed reports and charts</p>
+            </div>
+            <div class="feature">
+                <i class="fas fa-sync-alt"></i>
+                <h3>Offline Access</h3>
+                <p>Work seamlessly even without internet connection</p>
+            </div>
+        </div>
+    </div>
+    
+    <footer class="main-footer">
+        <p>BizFlow SA is a product of S&T Digital Solutions (PTY) LTD. &copy; <span id="currentYear"></span></p>
+    </footer>
+    
+    <div id="notificationContainer" class="notification-container"></div>
+    
+    <script src="script.js"></script>
+    <script>
+        // Initialize year in footer
+        document.getElementById('currentYear').textContent = new Date().getFullYear();
+        
+        // Initialize app
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('sw.js')
+                    .then(reg => console.log('Service Worker registered'))
+                    .catch(err => console.log('Service Worker registration failed: ', err));
+            });
+        }
+        
+        // Check if user is already logged in
+        document.addEventListener('DOMContentLoaded', function() {
+            const currentUser = localStorage.getItem('currentUser');
+            if (currentUser) {
+                window.location.href = 'dashboard.html';
+            }
+        });
+    </script>
+</body>
+</html>

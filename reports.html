@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#4f46e5">
+    <title>BizFlow SA | Reports</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="manifest" href="manifest.json">
+    <link rel="icon" type="image/x-icon" href="https://cdn-icons-png.flaticon.com/512/2170/2170153.png">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-brand">
+                <i class="fas fa-chart-network"></i>
+                <h1>BizFlow SA</h1>
+            </div>
+            
+            <button class="hamburger" id="hamburger">
+                <i class="fas fa-bars"></i>
+            </button>
+            
+            <div class="nav-menu" id="navMenu">
+                <a href="dashboard.html" class="nav-link">
+                    <i class="fas fa-tachometer-alt"></i>
+                    <span>Dashboard</span>
+                </a>
+                <a href="projects.html" class="nav-link">
+                    <i class="fas fa-project-diagram"></i>
+                    <span>Projects</span>
+                </a>
+                <a href="tasks.html" class="nav-link">
+                    <i class="fas fa-tasks"></i>
+                    <span>Tasks</span>
+                </a>
+                <a href="reports.html" class="nav-link active">
+                    <i class="fas fa-chart-pie"></i>
+                    <span>Reports</span>
+                </a>
+                <div class="nav-user">
+                    <div class="user-avatar" id="userAvatar">
+                        <i class="fas fa-user"></i>
+                    </div>
+                    <div class="user-info">
+                        <span id="userName">Loading...</span>
+                        <small id="userEmail">Loading...</small>
+                    </div>
+                    <button class="btn-logout" id="logoutBtn">
+                        <i class="fas fa-sign-out-alt"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+    
+    <!-- Main Content -->
+    <main class="main-content">
+        <div class="container">
+            <div class="page-header">
+                <div class="header-actions">
+                    <h2><i class="fas fa-chart-pie"></i> Reports & Analytics</h2>
+                    <button class="btn btn-primary" id="exportReport">
+                        <i class="fas fa-download"></i> Export Report
+                    </button>
+                </div>
+                <p class="subtitle">Visual insights into your business operations</p>
+            </div>
+            
+            <!-- Report Filters -->
+            <div class="filter-bar">
+                <div class="filter-actions">
+                    <select id="timeFilter" class="filter-select">
+                        <option value="all">All Time</option>
+                        <option value="today">Today</option>
+                        <option value="week">This Week</option>
+                        <option value="month">This Month</option>
+                        <option value="quarter">This Quarter</option>
+                        <option value="year">This Year</option>
+                    </select>
+                    
+                    <select id="projectFilter" class="filter-select">
+                        <option value="all">All Projects</option>
+                    </select>
+                    
+                    <button class="btn btn-secondary" id="generateReport">
+                        <i class="fas fa-sync-alt"></i> Generate Report
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Charts Grid -->
+            <div class="charts-grid">
+                <!-- Task Completion Chart -->
+                <div class="chart-card">
+                    <div class="card-header">
+                        <h3><i class="fas fa-check-circle"></i> Task Completion</h3>
+                    </div>
+                    <div class="card-body">
+                        <div class="chart-container">
+                            <canvas id="taskCompletionChart"></canvas>
+                        </div>
+                        <div class="empty-state" id="taskCompletionEmpty">
+                            <i class="fas fa-chart-pie"></i>
+                            <h4>No task data yet</h4>
+                            <p>Create tasks to see completion analytics</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Project Progress Chart -->
+                <div class="chart-card">
+                    <div class="card-header">
+                        <h3><i class="fas fa-project-diagram"></i> Project Progress</h3>
+                    </div>
+                    <div class="card-body">
+                        <div class="chart-container">
+                            <canvas id="projectProgressChart"></canvas>
+                        </div>
+                        <div class="empty-state" id="projectProgressEmpty">
+                            <i class="fas fa-chart-bar"></i>
+                            <h4>No project data yet</h4>
+                            <p>Create projects to see progress analytics</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Priority Distribution Chart -->
+                <div class="chart-card">
+                    <div class="card-header">
+                        <h3><i class="fas fa-exclamation-circle"></i> Priority Distribution</h3>
+                    </div>
+                    <div class="card-body">
+                        <div class="chart-container">
+                            <canvas id="priorityChart"></canvas>
+                        </div>
+                        <div class="empty-state" id="priorityEmpty">
+                            <i class="fas fa-chart-pie"></i>
+                            <h4>No priority data yet</h4>
+                            <p>Create tasks with priorities to see distribution</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Status Overview Chart -->
+                <div class="chart-card">
+                    <div class="card-header">
+                        <h3><i class="fas fa-chart-bar"></i> Status Overview</h3>
+                    </div>
+                    <div class="card-body">
+                        <div class="chart-container">
+                            <canvas id="statusChart"></canvas>
+                        </div>
+                        <div class="empty-state" id="statusEmpty">
+                            <i class="fas fa-chart-bar"></i>
+                            <h4>No status data yet</h4>
+                            <p>Create tasks to see status overview</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Detailed Reports -->
+            <div class="reports-section">
+                <div class="section-header">
+                    <h3><i class="fas fa-list-alt"></i> Detailed Reports</h3>
+                </div>
+                
+                <div class="reports-tabs">
+                    <div class="tabs">
+                        <button class="tab-btn active" data-tab="performance">Performance</button>
+                        <button class="tab-btn" data-tab="timeline">Timeline</button>
+                        <button class="tab-btn" data-tab="productivity">Productivity</button>
+                    </div>
+                    
+                    <div class="tab-content">
+                        <!-- Performance Tab -->
+                        <div class="tab-pane active" id="performanceTab">
+                            <div class="report-table">
+                                <table>
+                                    <thead>
+                                        <tr>
+                                            <th>Project</th>
+                                            <th>Tasks</th>
+                                            <th>Completed</th>
+                                            <th>Completion Rate</th>
+                                            <th>Avg. Time</th>
+                                            <th>Status</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="performanceTable">
+                                        <!-- Performance data will be populated by JavaScript -->
+                                    </tbody>
+                                </table>
+                                <div class="empty-state" id="performanceEmpty">
+                                    <i class="fas fa-table"></i>
+                                    <h4>No performance data yet</h4>
+                                    <p>Create projects and tasks to see performance reports</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Timeline Tab -->
+                        <div class="tab-pane" id="timelineTab">
+                            <div class="timeline-chart">
+                                <canvas id="timelineChart"></canvas>
+                            </div>
+                            <div class="empty-state" id="timelineEmpty">
+                                <i class="fas fa-chart-line"></i>
+                                <h4>No timeline data yet</h4>
+                                <p>Create tasks with due dates to see timeline reports</p>
+                            </div>
+                        </div>
+                        
+                        <!-- Productivity Tab -->
+                        <div class="tab-pane" id="productivityTab">
+                            <div class="productivity-stats">
+                                <div class="stat-item">
+                                    <div class="stat-label">Tasks Completed</div>
+                                    <div class="stat-value" id="tasksCompleted">0</div>
+                                </div>
+                                <div class="stat-item">
+                                    <div class="stat-label">Avg. Completion Time</div>
+                                    <div class="stat-value" id="avgCompletionTime">0h</div>
+                                </div>
+                                <div class="stat-item">
+                                    <div class="stat-label">On-time Completion</div>
+                                    <div class="stat-value" id="onTimeCompletion">0%</div>
+                                </div>
+                                <div class="stat-item">
+                                    <div class="stat-label">Productivity Score</div>
+                                    <div class="stat-value" id="productivityScore">0</div>
+                                </div>
+                            </div>
+                            <div class="empty-state" id="productivityEmpty">
+                                <i class="fas fa-chart-line"></i>
+                                <h4>No productivity data yet</h4>
+                                <p>Complete some tasks to see productivity analytics</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Insights & Recommendations -->
+            <div class="insights-section">
+                <div class="section-header">
+                    <h3><i class="fas fa-lightbulb"></i> Insights & Recommendations</h3>
+                </div>
+                <div class="insights-grid" id="insightsGrid">
+                    <!-- Insights will be populated by JavaScript -->
+                    <div class="empty-state">
+                        <i class="fas fa-lightbulb"></i>
+                        <h4>No insights yet</h4>
+                        <p>As you use BizFlow SA, personalized insights will appear here</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+    
+    <footer class="main-footer">
+        <p>BizFlow SA is a product of S&T Digital Solutions (PTY) LTD. &copy; <span id="currentYear"></span></p>
+    </footer>
+    
+    <div id="notificationContainer" class="notification-container"></div>
+    
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="script.js"></script>
+    <script>
+        // Initialize year in footer
+        document.getElementById('currentYear').textContent = new Date().getFullYear();
+        
+        // Initialize app
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('sw.js')
+                    .then(reg => console.log('Service Worker registered'))
+                    .catch(err => console.log('Service Worker registration failed: ', err));
+            });
+        }
+        
+        // Check if user is logged in
+        document.addEventListener('DOMContentLoaded', function() {
+            const currentUser = localStorage.getItem('currentUser');
+            if (!currentUser) {
+                window.location.href = 'index.html';
+            } else {
+                // Load user data
+                const users = JSON.parse(localStorage.getItem('users') || '[]');
+                const user = users.find(u => u.email === currentUser);
+                if (user) {
+                    document.getElementById('userName').textContent = user.fullName;
+                    document.getElementById('userEmail').textContent = user.email;
+                    document.getElementById('userAvatar').innerHTML = `<i class="fas fa-user"></i>`;
+                }
+                
+                // Load reports
+                loadReports();
+            }
+        });
+    </script>
+</body>
+</html>
